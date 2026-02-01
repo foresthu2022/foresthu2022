@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>国学智教 · AI 课堂助手 | 数字化教学辅助系统</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 
+      Fonts:
+      Noto Serif SC: Song Ti (Standard)
+      Ma Shan Zheng: Calligraphy (Standard Kai/Xing mix)
+      ZCOOL XiaoWei: Wei Bei (Used for Ancient/Seal vibe simulation)
+      Long Cang: Cursive (Cao Shu)
+    -->
+    <link href="https://fonts.googleapis.com/css2?family=Long+Cang&family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@300;400;600;700&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              serif: ['"Noto Serif SC"', 'serif'],
+              calligraphy: ['"Ma Shan Zheng"', 'cursive'],
+              wei: ['"ZCOOL XiaoWei"', 'serif'],
+              cursive: ['"Long Cang"', 'cursive'],
+              sans: ['system-ui', 'sans-serif'],
+            },
+            colors: {
+              ink: {
+                900: '#1a1a1a', // 浓墨
+                800: '#2b2b2b',
+                700: '#4a4a4a',
+                500: '#888888', // 淡墨
+              },
+              paper: {
+                50: '#fdfbf7', // 宣纸白
+                100: '#f7f3e8', // 米色
+                200: '#efe8d5', // 古旧纸
+              },
+              seal: {
+                red: '#b91c1c', // 印泥红
+              },
+              bamboo: {
+                green: '#5f7158', // 竹青
+              }
+            },
+            animation: {
+              'fade-in': 'fadeIn 1s ease-in-out',
+            },
+            keyframes: {
+              fadeIn: {
+                '0%': { opacity: '0' },
+                '100%': { opacity: '1' },
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      body {
+        background-color: #f7f3e8; /* Paper background */
+        color: #1a1a1a;
+        background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 1.79 4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23d6d3c9' fill-opacity='0.4' fill-rule='evenodd'/%3E%3C/svg%3E");
+      }
+      .vertical-text {
+        writing-mode: vertical-rl;
+        text-orientation: upright;
+        letter-spacing: 0.2em;
+      }
+      .ink-shadow {
+        box-shadow: 10px 10px 20px rgba(0,0,0,0.1), -2px -2px 5px rgba(255,255,255,0.5);
+      }
+      ruby {
+        ruby-position: over;
+        ruby-align: center;
+      }
+      rt {
+        font-family: sans-serif;
+        font-size: 0.5em;
+        color: #888;
+        font-weight: normal;
+      }
+      
+      /* --- Custom Scrollbar Styles --- */
+      .custom-scrollbar::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-track {
+        background: rgba(0,0,0,0.05);
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: rgba(0,0,0,0.35); /* Darker for better visibility */
+        border-radius: 10px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+        background: rgba(185, 28, 28, 0.6); /* Seal Red tint on hover */
+      }
+      /* For Firefox */
+      .custom-scrollbar {
+        scrollbar-width: thin;
+        scrollbar-color: rgba(0,0,0,0.35) rgba(0,0,0,0.05);
+      }
+    </style>
+
+    <script type="importmap">
+    {
+      "imports": {
+        "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+        "@google/genai": "https://esm.sh/@google/genai@^1.34.0",
+        "react/": "https://esm.sh/react@^19.2.3/",
+        "react": "https://esm.sh/react@^19.2.3",
+        "recharts": "https://esm.sh/recharts@^3.6.0",
+        "lucide-react": "https://esm.sh/lucide-react@^0.562.0",
+        "pinyin-pro": "https://esm.sh/pinyin-pro@3.18.2"
+      }
+    }
+    </script>
+  <script type="module" crossorigin src="/assets/index-DjXvTxzC.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-Bl5jBSUd.css">
+</head>
+  <body>
+    <div id="root"></div>
+</body>
+</html>
